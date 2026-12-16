@@ -592,6 +592,8 @@ footer p{margin-top:5px}
 
 <script>
 // Add your actual business email address here before using the form.
+
+<script>
 const BUSINESS_EMAIL = "Aksvaimpex26@gmail.com";
 
 const menuBtn = document.getElementById("menuBtn");
@@ -609,15 +611,11 @@ document.querySelectorAll(".nav-links a").forEach(link => {
   });
 });
 
-document.getElementById("year").textContent = new Date().getFullYear();
+document.getElementById("year").textContent =
+  new Date().getFullYear();
 
 document.getElementById("enquiryForm").addEventListener("submit", event => {
   event.preventDefault();
-
-  if (BUSINESS_EMAIL === "ADD_YOUR_BUSINESS_EMAIL_HERE") {
-    alert("Please configure the business email address in the website code first.");
-    return;
-  }
 
   const subject = encodeURIComponent("Product Enquiry - AKSVA IMPEX");
 
@@ -629,10 +627,21 @@ document.getElementById("enquiryForm").addEventListener("submit", event => {
     "\nRequirements: " + document.getElementById("message").value
   );
 
-  window.location.href =
-    "mailto:" + BUSINESS_EMAIL +
-    "?subject=" + subject + "&body=" + body;
+  const gmailUrl =
+    "https://mail.google.com/mail/?view=cm&fs=1&to=" +
+    encodeURIComponent(BUSINESS_EMAIL) +
+    "&su=" + subject +
+    "&body=" + body;
+
+  const gmailWindow = window.open(gmailUrl, "_blank");
+
+  if (!gmailWindow) {
+    window.location.href = gmailUrl;
+  }
 });
+</script>
+
+
 </script>
 
 </body>
