@@ -616,7 +616,7 @@ document.getElementById("year").textContent =
 
 document.getElementById("enquiryForm").addEventListener("submit", event => {
   event.preventDefault();
-  alert("AKSVA enquiry form is working!");
+ 
 
   const subject = encodeURIComponent("Product Enquiry - AKSVA IMPEX");
 
@@ -628,13 +628,32 @@ document.getElementById("enquiryForm").addEventListener("submit", event => {
     "\nRequirements: " + document.getElementById("message").value
   );
 
-  const gmailUrl =
-  "https://mail.google.com/mail/?view=cm&fs=1&to=" +
+  
+const gmailUrl =
+  "googlegmail://co?to=" +
   encodeURIComponent(BUSINESS_EMAIL) +
-  "&su=" + subject +
+  "&subject=" + subject +
   "&body=" + body;
 
-window.location.href = gmailUrl;
+const mailtoUrl =
+  "mailto:" + encodeURIComponent(BUSINESS_EMAIL) +
+  "?subject=" + subject +
+  "&body=" + body;
+
+if (/iPhone|iPad|Android/i.test(navigator.userAgent)) {
+  window.location.href = gmailUrl;
+
+  setTimeout(() => {
+    window.location.href = mailtoUrl;
+  }, 1500);
+} else {
+  window.location.href =
+    "https://mail.google.com/mail/?view=cm&fs=1&to=" +
+    encodeURIComponent(BUSINESS_EMAIL) +
+    "&su=" + subject +
+    "&body=" + body;
+}
+
 });
 </script>
 
