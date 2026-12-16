@@ -2,718 +2,637 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <title>AKSVA IMPEX | Sustainable Bagasse Packaging</title>
-  <meta name="description" content="AKSVA IMPEX offers sugarcane bagasse-based food packaging solutions, including cup lids and disposable spoons, for businesses and distributors.">
-
-  <style>
-    :root {
-      --green: #174d36;
-      --deep: #103b2b;
-      --light: #edf2e8;
-      --cream: #f8f6ef;
-      --gold: #c6a36b;
-      --text: #252d27;
-      --muted: #68736b;
-      --white: #ffffff;
-    }
-
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      font-family: Arial, Helvetica, sans-serif;
-      color: var(--text);
-      line-height: 1.6;
-      background: var(--cream);
-    }
-
-    a { text-decoration: none; color: inherit; }
-
-    .container {
-      width: min(1160px, 90%);
-      margin: auto;
-    }
-
-    header {
-      background: rgba(255,255,255,.97);
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      border-bottom: 1px solid #e6e9e1;
-    }
-
-    nav {
-      min-height: 76px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 20px;
-    }
-
-    .logo {
-      color: var(--green);
-      font-size: 25px;
-      font-weight: 800;
-      letter-spacing: 2px;
-    }
-
-    .logo small {
-      display: block;
-      font-size: 9px;
-      letter-spacing: 5px;
-      color: var(--gold);
-      text-align: center;
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 28px;
-      font-size: 13px;
-      font-weight: 600;
-    }
-
-    .nav-links a:hover { color: var(--gold); }
-
-    .nav-cta, .button {
-      background: var(--green);
-      color: white;
-      padding: 13px 23px;
-      border-radius: 3px;
-      display: inline-block;
-      font-size: 13px;
-      font-weight: 700;
-      border: 1px solid var(--green);
-      cursor: pointer;
-    }
-
-    .nav-cta:hover, .button:hover {
-      background: var(--deep);
-    }
-
-    .menu-button {
-      display: none;
-      background: none;
-      border: 0;
-      font-size: 25px;
-      color: var(--green);
-      cursor: pointer;
-    }
-
-    .hero {
-      background: var(--light);
-      padding: 95px 0;
-      overflow: hidden;
-    }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.1fr .9fr;
-      align-items: center;
-      gap: 55px;
-    }
-
-    .eyebrow {
-      color: var(--green);
-      text-transform: uppercase;
-      letter-spacing: 3px;
-      font-size: 11px;
-      font-weight: 800;
-      margin-bottom: 20px;
-    }
-
-    h1 {
-      font-family: Georgia, serif;
-      font-size: clamp(43px, 6vw, 72px);
-      line-height: 1.08;
-      font-weight: 500;
-      color: var(--deep);
-      margin-bottom: 22px;
-    }
-
-    h1 span { color: #9b865d; }
-
-    .hero-text {
-      color: var(--muted);
-      max-width: 490px;
-      margin-bottom: 30px;
-      font-size: 16px;
-    }
-
-    .hero-art {
-      min-height: 390px;
-      border-radius: 4px;
-      background:
-        radial-gradient(circle at 70% 30%, #dbe5d0 0 12%, transparent 12.5%),
-        linear-gradient(140deg, #c4d2ba, #e9e7d6 52%, #b4c6aa);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .hero-art::before {
-      content: "";
-      position: absolute;
-      width: 290px;
-      height: 290px;
-      border-radius: 50%;
-      background: rgba(255,255,255,.42);
-      border: 1px solid rgba(255,255,255,.8);
-    }
-
-    .hero-art::after {
-      content: "AKSVA IMPEX";
-      position: absolute;
-      bottom: 25px;
-      right: 25px;
-      letter-spacing: 4px;
-      color: var(--green);
-      font-size: 12px;
-      font-weight: bold;
-    }
-
-    .art-card {
-      position: relative;
-      z-index: 1;
-      width: 72%;
-      padding: 40px 25px;
-      text-align: center;
-      background: rgba(255,255,255,.72);
-      border: 1px solid white;
-      box-shadow: 0 20px 50px rgba(27,60,39,.12);
-    }
-
-    .art-card strong {
-      display: block;
-      font-family: Georgia, serif;
-      font-size: 34px;
-      color: var(--green);
-      line-height: 1.2;
-    }
-
-    .art-card p {
-      margin-top: 12px;
-      font-size: 11px;
-      letter-spacing: 3px;
-      color: var(--muted);
-    }
-
-    section { padding: 85px 0; }
-
-    .section-heading {
-      text-align: center;
-      max-width: 650px;
-      margin: 0 auto 45px;
-    }
-
-    .section-heading h2 {
-      font-family: Georgia, serif;
-      color: var(--deep);
-      font-weight: 500;
-      font-size: 42px;
-      line-height: 1.2;
-      margin-bottom: 15px;
-    }
-
-    .section-heading p {
-      color: var(--muted);
-      font-size: 15px;
-    }
-
-    .products { background: white; }
-
-    .product-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 28px;
-    }
-
-    .product-card {
-      border: 1px solid #e7e9e1;
-      background: var(--cream);
-      padding: 20px;
-      transition: transform .2s;
-    }
-
-    .product-card:hover { transform: translateY(-5px); }
-
-    .product-visual {
-      height: 245px;
-      background: #e9eadf;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 22px;
-      overflow: hidden;
-    }
-
-    .lid-shape {
-      width: 180px;
-      height: 180px;
-      border-radius: 50%;
-      background: radial-gradient(circle, #d9c8a4 0 49%, #b9a27c 50% 55%, #eee4cf 56% 65%, #ad9876 66% 70%, #d3c19e 71%);
-      box-shadow: 0 14px 25px rgba(80,68,40,.15);
-    }
-
-    .spoon-shape {
-      width: 45px;
-      height: 175px;
-      background: linear-gradient(90deg, #b7a17e, #e1d0ab, #b9a27d);
-      border-radius: 25px 25px 35px 35px;
-      transform: rotate(35deg);
-      position: relative;
-    }
-
-    .spoon-shape::before {
-      content: "";
-      position: absolute;
-      top: -45px;
-      left: -18px;
-      width: 80px;
-      height: 75px;
-      background: linear-gradient(120deg, #bdac8a, #e5d6b8);
-      border-radius: 50%;
-    }
-
-    .product-card h3 {
-      color: var(--green);
-      font-family: Georgia, serif;
-      font-size: 25px;
-      margin-bottom: 9px;
-    }
-
-    .product-card p { color: var(--muted); font-size: 14px; }
-
-    .product-link {
-      display: inline-block;
-      color: var(--green);
-      font-weight: 700;
-      font-size: 13px;
-      margin-top: 18px;
-    }
-
-    .about {
-      background: var(--light);
-    }
-
-    .about-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 60px;
-      align-items: center;
-    }
-
-    .about h2 {
-      color: var(--deep);
-      font-family: Georgia, serif;
-      font-weight: 500;
-      font-size: 43px;
-      line-height: 1.2;
-      margin-bottom: 20px;
-    }
-
-    .about p {
-      color: var(--muted);
-      margin-bottom: 17px;
-      font-size: 15px;
-    }
-
-    .about-panel {
-      background: var(--green);
-      color: white;
-      min-height: 320px;
-      padding: 48px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-    }
-
-    .about-panel strong {
-      color: #e0c99d;
-      font-family: Georgia, serif;
-      font-size: 34px;
-      font-weight: 500;
-      margin-bottom: 17px;
-    }
-
-    .about-panel p { color: #e4eadf; }
-
-    .features { background: white; }
-
-    .feature-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 22px;
-    }
-
-    .feature {
-      border: 1px solid #e7e9e1;
-      padding: 30px 24px;
-      text-align: center;
-    }
-
-    .feature-icon {
-      font-size: 32px;
-      margin-bottom: 14px;
-    }
-
-    .feature h3 {
-      color: var(--green);
-      font-size: 17px;
-      margin-bottom: 10px;
-    }
-
-    .feature p { color: var(--muted); font-size: 13px; }
-
-    .contact {
-      background: var(--deep);
-      color: white;
-    }
-
-    .contact-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 55px;
-      align-items: center;
-    }
-
-    .contact h2 {
-      font-family: Georgia, serif;
-      font-size: 44px;
-      line-height: 1.15;
-      font-weight: 500;
-      margin-bottom: 20px;
-    }
-
-    .contact-copy { color: #d8e3d8; }
-
-    .contact-box {
-      background: white;
-      color: var(--text);
-      padding: 32px;
-    }
-
-    .contact-box h3 {
-      color: var(--green);
-      font-family: Georgia, serif;
-      font-size: 25px;
-      margin-bottom: 12px;
-    }
-
-    .contact-box p {
-      font-size: 14px;
-      color: var(--muted);
-      margin-bottom: 22px;
-    }
-
-    .contact-box input,
-    .contact-box textarea {
-      width: 100%;
-      padding: 13px;
-      margin-bottom: 13px;
-      border: 1px solid #dfe4da;
-      font: inherit;
-      font-size: 14px;
-      border-radius: 2px;
-    }
-
-    .contact-box textarea {
-      min-height: 100px;
-      resize: vertical;
-    }
-
-    .contact-box button { width: 100%; }
-
-    footer {
-      background: #0b2d20;
-      color: #d7e2d7;
-      padding: 27px 0;
-      text-align: center;
-      font-size: 12px;
-    }
-
-    footer strong {
-      color: white;
-      letter-spacing: 2px;
-    }
-
-    @media(max-width: 760px) {
-      .hero { padding: 65px 0; }
-      .hero-grid, .about-grid, .contact-grid {
-        grid-template-columns: 1fr;
-      }
-      .hero-art { min-height: 300px; }
-      .product-grid { grid-template-columns: 1fr; }
-      .feature-grid { grid-template-columns: 1fr; }
-      .nav-links {
-        display: none;
-        position: absolute;
-        top: 76px;
-        left: 0;
-        width: 100%;
-        background: white;
-        padding: 25px;
-        flex-direction: column;
-        align-items: flex-start;
-        border-top: 1px solid #eee;
-      }
-      .nav-links.open { display: flex; }
-      .menu-button { display: block; }
-      .nav-cta { display: none; }
-      section { padding: 65px 0; }
-      .section-heading h2, .about h2, .contact h2 {
-        font-size: 35px;
-      }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="AKSVA IMPEX - Foodservice packaging and tableware solutions for businesses worldwide.">
+<title>AKSVA IMPEX | Sustainable Food Packaging</title>
+
+<style>
+:root {
+  --green:#173f30;
+  --green2:#245b43;
+  --sage:#e8eee5;
+  --cream:#f7f5ef;
+  --gold:#b59a6c;
+  --ink:#202a23;
+  --muted:#68736b;
+  --white:#fff;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:Arial,Helvetica,sans-serif;
+  color:var(--ink);
+  background:var(--cream);
+  line-height:1.6;
+}
+a{text-decoration:none;color:inherit}
+img{width:100%;display:block;object-fit:cover}
+.container{width:min(1160px,90%);margin:auto}
+
+header{
+  position:sticky;top:0;z-index:50;
+  background:white;
+  border-bottom:1px solid #e8e8df;
+}
+nav{
+  min-height:78px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:22px;
+}
+.brand{
+  font-size:25px;
+  color:var(--green);
+  font-weight:800;
+  letter-spacing:2px;
+  line-height:1.1;
+}
+.brand span{
+  display:block;
+  color:var(--gold);
+  font-size:9px;
+  letter-spacing:5px;
+  text-align:center;
+}
+.nav-links{
+  display:flex;
+  gap:28px;
+  align-items:center;
+  font-size:13px;
+  font-weight:700;
+}
+.nav-links a:hover{color:var(--gold)}
+.button,.nav-cta{
+  display:inline-block;
+  padding:13px 22px;
+  background:var(--green);
+  color:white;
+  border:1px solid var(--green);
+  border-radius:2px;
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:.5px;
+  cursor:pointer;
+}
+.button:hover,.nav-cta:hover{background:var(--green2)}
+.menu-btn{
+  display:none;
+  border:0;
+  background:none;
+  color:var(--green);
+  font-size:27px;
+  cursor:pointer;
+}
+
+/* HERO */
+
+.hero{
+  padding:85px 0;
+  background:linear-gradient(115deg,#e9eee4,#f7f5ef 70%);
+}
+.hero-grid{
+  display:grid;
+  grid-template-columns:1.05fr .95fr;
+  gap:55px;
+  align-items:center;
+}
+.eyebrow{
+  color:var(--green2);
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:3px;
+  text-transform:uppercase;
+  margin-bottom:18px;
+}
+h1,h2,h3{font-family:Georgia,'Times New Roman',serif;font-weight:500}
+h1{
+  color:var(--green);
+  font-size:clamp(42px,6vw,70px);
+  line-height:1.08;
+  margin-bottom:22px;
+}
+h1 em{color:var(--gold);font-style:normal}
+.hero-copy{
+  color:var(--muted);
+  max-width:480px;
+  margin-bottom:30px;
+  font-size:15px;
+}
+.hero-image{
+  height:390px;
+  overflow:hidden;
+  border-radius:3px;
+}
+.hero-image img{height:100%}
+
+/* PRODUCTS */
+
+.products{
+  padding:85px 0;
+  background:white;
+}
+.section-head{
+  text-align:center;
+  max-width:700px;
+  margin:0 auto 45px;
+}
+.section-head h2{
+  font-size:43px;
+  line-height:1.2;
+  color:var(--green);
+  margin-bottom:15px;
+}
+.section-head p{color:var(--muted);font-size:15px}
+
+.product-grid{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:23px;
+}
+.product-card{
+  background:var(--cream);
+  border:1px solid #e7e8df;
+  overflow:hidden;
+  transition:.25s;
+}
+.product-card:hover{
+  transform:translateY(-5px);
+  box-shadow:0 12px 28px rgba(20,60,40,.09);
+}
+.product-image{
+  aspect-ratio:4/3;
+  background:#ece8dc;
+  overflow:hidden;
+}
+.product-image img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  transition:transform .35s;
+}
+.product-card:hover .product-image img{transform:scale(1.04)}
+.product-info{padding:19px 18px 22px}
+.product-info h3{
+  color:var(--green);
+  font-size:22px;
+  line-height:1.2;
+  margin-bottom:10px;
+}
+.product-info p{
+  color:var(--muted);
+  font-size:13px;
+  min-height:65px;
+  margin-bottom:15px;
+}
+.product-info a{
+  color:var(--green2);
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:.6px;
+}
+
+/* ABOUT */
+
+.about{
+  padding:85px 0;
+  background:var(--sage);
+}
+.about-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:55px;
+  align-items:center;
+}
+.about h2{
+  color:var(--green);
+  font-size:43px;
+  line-height:1.2;
+  margin-bottom:20px;
+}
+.about p{
+  color:var(--muted);
+  font-size:15px;
+  margin-bottom:15px;
+}
+.about-panel{
+  background:var(--green);
+  color:white;
+  min-height:300px;
+  padding:45px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+.about-panel strong{
+  color:#e2d0ad;
+  font-size:34px;
+  line-height:1.2;
+  margin-bottom:18px;
+  font-family:Georgia,serif;
+  font-weight:500;
+}
+.about-panel p{color:#e2e9e1}
+
+/* BUSINESS BENEFITS */
+
+.features{
+  background:white;
+  padding:80px 0;
+}
+.feature-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:22px;
+}
+.feature{
+  text-align:center;
+  padding:30px 22px;
+  border:1px solid #e7e8df;
+}
+.feature-icon{font-size:32px;margin-bottom:12px}
+.feature h3{
+  color:var(--green);
+  font-size:21px;
+  margin-bottom:10px;
+}
+.feature p{font-size:13px;color:var(--muted)}
+
+/* CONTACT */
+
+.contact{
+  padding:85px 0;
+  color:white;
+  background:#103326;
+}
+.contact-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:55px;
+  align-items:center;
+}
+.contact h2{
+  font-size:43px;
+  line-height:1.2;
+  margin-bottom:20px;
+}
+.contact-copy{color:#d6e1d7;font-size:15px}
+.contact-box{
+  background:white;
+  color:var(--ink);
+  padding:32px;
+}
+.contact-box h3{
+  color:var(--green);
+  font-size:26px;
+  margin-bottom:10px;
+}
+.contact-box p{color:var(--muted);font-size:13px;margin-bottom:20px}
+.contact-box input,.contact-box textarea{
+  display:block;
+  width:100%;
+  padding:13px;
+  margin-bottom:13px;
+  border:1px solid #dfe4da;
+  font:14px Arial,sans-serif;
+}
+.contact-box textarea{min-height:100px;resize:vertical}
+.contact-box button{width:100%}
+.form-note{font-size:11px!important;margin-top:12px!important}
+
+/* FOOTER */
+
+footer{
+  background:#0b281e;
+  color:#d7e1d7;
+  text-align:center;
+  padding:30px 0;
+  font-size:12px;
+}
+footer strong{color:white;letter-spacing:2px}
+footer p{margin-top:5px}
+
+/* MOBILE */
+
+@media(max-width:980px){
+  .product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:720px){
+  .hero{padding:55px 0}
+  .hero-grid,.about-grid,.contact-grid{grid-template-columns:1fr;gap:30px}
+  .hero-image{height:280px}
+  .product-grid,.feature-grid{grid-template-columns:1fr}
+  .nav-links{
+    display:none;
+    position:absolute;
+    top:78px;
+    left:0;
+    right:0;
+    background:white;
+    padding:25px 5%;
+    flex-direction:column;
+    align-items:flex-start;
+  }
+  .nav-links.open{display:flex}
+  .menu-btn{display:block}
+  .nav-cta{display:none}
+  .about h2,.contact h2,.section-head h2{font-size:35px}
+}
+</style>
 </head>
 
 <body>
 
 <header>
-  <div class="container">
-    <nav>
-      <a href="#home" class="logo">
-        AKSVA
-        <small>IMPEX</small>
-      </a>
+<div class="container">
+<nav>
+  <a class="brand" href="#home">AKSVA<span>IMPEX</span></a>
 
-      <button class="menu-button" id="menuButton"
-        aria-label="Toggle navigation" aria-expanded="false">☰</button>
+  <button class="menu-btn" id="menuBtn" aria-label="Toggle menu">☰</button>
 
-      <div class="nav-links" id="navLinks">
-        <a href="#home">Home</a>
-        <a href="#about">About Us</a>
-        <a href="#products">Products</a>
-        <a href="#features">Why Us</a>
-        <a href="#contact">Contact</a>
-      </div>
-
-      <a class="nav-cta" href="#contact">GET A QUOTE</a>
-    </nav>
+  <div class="nav-links" id="navLinks">
+    <a href="#home">Home</a>
+    <a href="#products">Products</a>
+    <a href="#about">About Us</a>
+    <a href="#features">Why Us</a>
+    <a href="#contact">Contact</a>
   </div>
+
+  <a class="nav-cta" href="#contact">REQUEST A QUOTE</a>
+</nav>
+</div>
 </header>
 
 <main>
 
-  <section class="hero" id="home">
-    <div class="container hero-grid">
-      <div>
-        <div class="eyebrow">Sustainable Packaging Solutions</div>
-        <h1>Packaging for a <span>Greener</span> Tomorrow.</h1>
-        <p class="hero-text">
-          Discover sugarcane bagasse-based packaging solutions
-          designed for modern food service businesses.
-          We connect quality, functionality and sustainability.
-        </p>
-        <a href="#products" class="button">EXPLORE PRODUCTS</a>
-      </div>
+<section class="hero" id="home">
+<div class="container hero-grid">
+  <div>
+    <div class="eyebrow">Thoughtful Foodservice Packaging</div>
+    <h1>Packaging for a <em>Greener</em> Tomorrow.</h1>
+    <p class="hero-copy">
+      Discover the AKSVA IMPEX range of food packaging
+      and tableware solutions for businesses, distributors
+      and international buyers.
+    </p>
+    <a class="button" href="#products">EXPLORE OUR PRODUCTS</a>
+  </div>
 
-      <div class="hero-art">
-        <div class="art-card">
-          <strong>Nature<br>Meets Innovation</strong>
-          <p>RESPONSIBLE PACKAGING</p>
-        </div>
+  <div class="hero-image">
+    <img src="clamshell-containers.webp"
+         alt="Sugarcane bagasse food container">
+  </div>
+</div>
+</section>
+
+<section class="products" id="products">
+<div class="container">
+
+  <div class="section-head">
+    <div class="eyebrow">Our Product Range</div>
+    <h2>Practical Solutions for Foodservice</h2>
+    <p>
+      Explore our product categories and contact us for
+      available sizes, specifications, packaging details
+      and bulk quotations.
+    </p>
+  </div>
+
+  <div class="product-grid">
+
+    <article class="product-card">
+      <div class="product-image">
+        <img src="bowls.webp" alt="Sugarcane bagasse bowls" loading="lazy">
       </div>
+      <div class="product-info">
+        <h3>Bowls</h3>
+        <p>Bagasse bowls for serving meals, sides and takeaway food.</p>
+        <a href="#contact">ENQUIRE ABOUT BOWLS →</a>
+      </div>
+    </article>
+
+    <article class="product-card">
+      <div class="product-image">
+        <img src="clamshell-containers.webp" alt="Clamshell containers" loading="lazy">
+      </div>
+      <div class="product-info">
+        <h3>Clamshell Containers</h3>
+        <p>Hinged takeaway containers for convenient food packaging.</p>
+        <a href="#contact">ENQUIRE ABOUT CLAMSHELLS →</a>
+      </div>
+    </article>
+
+    <article class="product-card">
+      <div class="product-image">
+        <img src="compartment-trays.webp" alt="Compartment trays" loading="lazy">
+      </div>
+      <div class="product-info">
+        <h3>Compartment Trays</h3>
+        <p>Divided trays for keeping different food portions separate.</p>
+        <a href="#contact">ENQUIRE ABOUT TRAYS →</a>
+      </div>
+    </article>
+
+    <article class="product-card">
+      <div class="product-image">
+        <img src="containers.webp" alt="Food containers" loading="lazy">
+      </div>
+      <div class="product-info">
+        <h3>Food Containers</h3>
+        <p>Food packaging containers for takeaway and catering services.</p>
+        <a href="#contact">ENQUIRE ABOUT CONTAINERS →</a>
+      </div>
+    </article>
+
+    <article class="product-card">
+      <div class="product-image">
+        <img src="cups.webp" alt="Disposable cups" loading="lazy">
+      </div>
+      <div class="product-info">
+        <h3>Cups</h3>
+        <p>Cup options for beverage service, cafés and takeaway businesses.</p>
+        <a href="#contact">ENQUIRE ABOUT CUPS →</a>
+      </div>
+    </article>
+
+    <article class="product-card">
+      <div class="product-image">
+        <img src="cutlery.webp" alt="Disposable cutlery" loading="lazy">
+      </div>
+      <div class="product-info">
+        <h3>Cutlery</h3>
+        <p>Disposable cutlery options for takeaway meals and catering.</p>
+        <a href="#contact">ENQUIRE ABOUT CUTLERY →</a>
+      </div>
+    </article>
+
+    <article class="product-card">
+      <div class="product-image">
+        <img src="lids.webp" alt="Bagasse lids" loading="lazy">
+      </div>
+      <div class="product-info">
+        <h3>Lids</h3>
+        <p>Lid options for compatible cups and food packaging formats.</p>
+        <a href="#contact">ENQUIRE ABOUT LIDS →</a>
+      </div>
+    </article>
+
+    <article class="product-card">
+      <div class="product-image">
+        <img src="plates.webp" alt="Bagasse plates" loading="lazy">
+      </div>
+      <div class="product-info">
+        <h3>Plates</h3>
+        <p>Plates for food presentation, takeaway service and catering.</p>
+        <a href="#contact">ENQUIRE ABOUT PLATES →</a>
+      </div>
+    </article>
+
+  </div>
+</div>
+</section>
+
+<section class="about" id="about">
+<div class="container about-grid">
+  <div>
+    <div class="eyebrow">About AKSVA IMPEX</div>
+    <h2>Packaging Choices for Modern Businesses.</h2>
+    <p>
+      AKSVA IMPEX focuses on foodservice packaging solutions
+      for business customers, distributors and international buyers.
+    </p>
+    <p>
+      We welcome enquiries for product sizes, specifications,
+      packaging quantities and bulk requirements.
+    </p>
+    <a href="#contact" class="button">CONNECT WITH US</a>
+  </div>
+
+  <div class="about-panel">
+    <strong>A Range Built Around Your Foodservice Needs.</strong>
+    <p>
+      From bowls and containers to cups, lids, plates
+      and cutlery, explore packaging categories for
+      a variety of foodservice applications.
+    </p>
+  </div>
+</div>
+</section>
+
+<section class="features" id="features">
+<div class="container">
+  <div class="section-head">
+    <div class="eyebrow">Why AKSVA IMPEX</div>
+    <h2>Focused on Business Requirements</h2>
+    <p>Product enquiries and bulk packaging solutions for business customers.</p>
+  </div>
+
+  <div class="feature-grid">
+    <div class="feature">
+      <div class="feature-icon">🌱</div>
+      <h3>Bagasse-Based Range</h3>
+      <p>Explore packaging categories made using sugarcane bagasse.</p>
     </div>
-  </section>
-
-  <section class="products" id="products">
-    <div class="container">
-      <div class="section-heading">
-        <div class="eyebrow">Our Product Range</div>
-        <h2>Packaging Made with Purpose</h2>
-        <p>
-          Explore our range of bagasse-based packaging
-          products for food service and beverage businesses.
-        </p>
-      </div>
-
-      <div class="product-grid">
-        <article class="product-card">
-          <div class="product-visual">
-            <div class="lid-shape"></div>
-          </div>
-          <h3>Sugarcane Bagasse Cup Lids</h3>
-          <p>
-            Bagasse-based cup lid solutions for beverage
-            businesses, cafés, distributors and wholesalers.
-          </p>
-          <a href="#contact" class="product-link">ENQUIRE ABOUT THIS PRODUCT →</a>
-        </article>
-
-        <article class="product-card">
-          <div class="product-visual">
-            <div class="spoon-shape"></div>
-          </div>
-          <h3>Disposable Spoons</h3>
-          <p>
-            Practical disposable spoon solutions for food
-            service businesses and bulk packaging requirements.
-          </p>
-          <a href="#contact" class="product-link">ENQUIRE ABOUT THIS PRODUCT →</a>
-        </article>
-      </div>
+    <div class="feature">
+      <div class="feature-icon">📦</div>
+      <h3>Bulk Enquiries</h3>
+      <p>Connect with us for bulk requirements and product information.</p>
     </div>
-  </section>
-
-  <section class="about" id="about">
-    <div class="container about-grid">
-      <div>
-        <div class="eyebrow">About AKSVA IMPEX</div>
-        <h2>Building Better Packaging Choices.</h2>
-        <p>
-          AKSVA IMPEX focuses on sugarcane bagasse-based
-          packaging solutions for businesses looking for
-          practical alternatives to conventional food packaging.
-        </p>
-        <p>
-          Our aim is to serve business customers, distributors
-          and international buyers through product-focused
-          solutions and reliable communication.
-        </p>
-        <a href="#contact" class="button">CONNECT WITH US</a>
-      </div>
-
-      <div class="about-panel">
-        <strong>From Sugarcane to Smart Packaging.</strong>
-        <p>
-          Bagasse is the fibrous material remaining after
-          juice extraction from sugarcane. It can be used
-          as a raw material for various packaging products.
-        </p>
-      </div>
+    <div class="feature">
+      <div class="feature-icon">🌍</div>
+      <h3>International Buyers</h3>
+      <p>We welcome enquiries from importers, wholesalers and distributors.</p>
     </div>
-  </section>
+  </div>
+</div>
+</section>
 
-  <section class="features" id="features">
-    <div class="container">
-      <div class="section-heading">
-        <div class="eyebrow">Why AKSVA IMPEX</div>
-        <h2>Focused on What Businesses Need</h2>
-        <p>
-          Product solutions and business communication
-          designed around bulk and B2B requirements.
-        </p>
-      </div>
+<section class="contact" id="contact">
+<div class="container contact-grid">
 
-      <div class="feature-grid">
-        <div class="feature">
-          <div class="feature-icon">🌱</div>
-          <h3>Bagasse-Based Products</h3>
-          <p>Packaging solutions made using sugarcane bagasse as a material.</p>
-        </div>
+  <div>
+    <div class="eyebrow" style="color:#ddcba8">Business Enquiries</div>
+    <h2>Let's Discuss Your Packaging Requirements.</h2>
+    <p class="contact-copy">
+      Tell us which products you are interested in,
+      your required quantities and destination country.
+      Contact AKSVA IMPEX for product information and quotations.
+    </p>
+  </div>
 
-        <div class="feature">
-          <div class="feature-icon">📦</div>
-          <h3>Bulk Enquiries</h3>
-          <p>Product enquiries for importers, wholesalers and distributors.</p>
-        </div>
+  <div class="contact-box">
+    <h3>Send a Product Enquiry</h3>
+    <p>Complete the details below to prepare your enquiry email.</p>
 
-        <div class="feature">
-          <div class="feature-icon">🌍</div>
-          <h3>Global Business Focus</h3>
-          <p>Connecting with business customers and potential international buyers.</p>
-        </div>
-      </div>
-    </div>
-  </section>
+    <form id="enquiryForm">
+      <input id="name" type="text" placeholder="Your name" required>
+      <input id="company" type="text" placeholder="Company name">
+      <input id="email" type="email" placeholder="Business email" required>
+      <input id="country" type="text" placeholder="Country">
+      <textarea id="message" placeholder="Products, sizes and quantities required" required></textarea>
+      <button class="button" type="submit">PREPARE ENQUIRY EMAIL</button>
+    </form>
+    <p class="form-note">
+      Your email application will open with the enquiry details.
+    </p>
+  </div>
 
-  <section class="contact" id="contact">
-    <div class="container contact-grid">
-      <div>
-        <div class="eyebrow" style="color:#d9c49b;">Let's Work Together</div>
-        <h2>Looking for Packaging Solutions?</h2>
-        <p class="contact-copy">
-          Contact AKSVA IMPEX for product details,
-          bulk enquiries, specifications and quotations.
-          Let's discuss your business requirements.
-        </p>
-      </div>
-
-      <div class="contact-box">
-        <h3>Request a Product Enquiry</h3>
-        <p>Share your requirements and our team can get back to you.</p>
-
-        <form id="enquiryForm">
-          <input type="text" id="name" placeholder="Your name" required>
-          <input type="text" id="company" placeholder="Company name">
-          <input type="email" id="email" placeholder="Business email" required>
-          <input type="text" id="country" placeholder="Country">
-          <textarea id="message" placeholder="Tell us which products and quantities you need" required></textarea>
-          <button type="submit" class="button">SEND ENQUIRY</button>
-        </form>
-        <p style="font-size:11px; margin-top:14px;">
-          Submitting opens an email draft in your email application.
-        </p>
-      </div>
-    </div>
-  </section>
+</div>
+</section>
 
 </main>
 
 <footer>
   <strong>AKSVA IMPEX</strong>
-  <p>Packaging for a Greener Tomorrow.</p>
+  <p>Foodservice Packaging Solutions for Businesses.</p>
   <p>© <span id="year"></span> AKSVA IMPEX. All rights reserved.</p>
 </footer>
 
 <script>
-  // Replace this with your actual business email before publishing.
-  const BUSINESS_EMAIL = "ADD_YOUR_BUSINESS_EMAIL_HERE";
+// Add your actual business email address here before using the form.
+const BUSINESS_EMAIL = "ADD_YOUR_BUSINESS_EMAIL_HERE";
 
-  const menuButton = document.getElementById("menuButton");
-  const navLinks = document.getElementById("navLinks");
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
 
-  menuButton.addEventListener("click", () => {
-    navLinks.classList.toggle("open");
-    menuButton.setAttribute(
-      "aria-expanded",
-      navLinks.classList.contains("open")
-    );
+menuBtn.addEventListener("click", () => {
+  const isOpen = navLinks.classList.toggle("open");
+  menuBtn.setAttribute("aria-expanded", String(isOpen));
+});
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+  link.addEventListener("click", () => {
+    navLinks.classList.remove("open");
+    menuBtn.setAttribute("aria-expanded", "false");
   });
+});
 
-  document.querySelectorAll(".nav-links a").forEach(link => {
-    link.addEventListener("click", () => {
-      navLinks.classList.remove("open");
-      menuButton.setAttribute("aria-expanded", "false");
-    });
-  });
+document.getElementById("year").textContent = new Date().getFullYear();
 
-  document.getElementById("year").textContent =
-    new Date().getFullYear();
+document.getElementById("enquiryForm").addEventListener("submit", event => {
+  event.preventDefault();
 
-  document.getElementById("enquiryForm").addEventListener("submit", event => {
-    event.preventDefault();
+  if (BUSINESS_EMAIL === "ADD_YOUR_BUSINESS_EMAIL_HERE") {
+    alert("Please configure the business email address in the website code first.");
+    return;
+  }
 
-    if (BUSINESS_EMAIL === "ADD_YOUR_BUSINESS_EMAIL_HERE") {
-      alert("The enquiry form needs your actual business email. We will configure it in the next step.");
-      return;
-    }
+  const subject = encodeURIComponent("Product Enquiry - AKSVA IMPEX");
 
-    const subject = encodeURIComponent("Product Enquiry - AKSVA IMPEX");
+  const body = encodeURIComponent(
+    "Name: " + document.getElementById("name").value +
+    "\nCompany: " + document.getElementById("company").value +
+    "\nEmail: " + document.getElementById("email").value +
+    "\nCountry: " + document.getElementById("country").value +
+    "\nRequirements: " + document.getElementById("message").value
+  );
 
-    const body = encodeURIComponent(
-      "Name: " + document.getElementById("name").value +
-      "\nCompany: " + document.getElementById("company").value +
-      "\nEmail: " + document.getElementById("email").value +
-      "\nCountry: " + document.getElementById("country").value +
-      "\nRequirements: " + document.getElementById("message").value
-    );
-
-    window.location.href =
-      "mailto:" + BUSINESS_EMAIL + "?subject=" + subject + "&body=" + body;
-  });
+  window.location.href =
+    "mailto:" + BUSINESS_EMAIL +
+    "?subject=" + subject + "&body=" + body;
+});
 </script>
 
 </body>
