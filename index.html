@@ -628,16 +628,12 @@ document.getElementById("enquiryForm").addEventListener("submit", event => {
   );
 
   const gmailUrl =
-    "https://mail.google.com/mail/?view=cm&fs=1&to=" +
-    encodeURIComponent(BUSINESS_EMAIL) +
-    "&su=" + subject +
-    "&body=" + body;
+  "https://mail.google.com/mail/?view=cm&fs=1&to=" +
+  encodeURIComponent(BUSINESS_EMAIL) +
+  "&su=" + subject +
+  "&body=" + body;
 
-  const gmailWindow = window.open(gmailUrl, "_blank");
-
-  if (!gmailWindow) {
-    window.location.href = gmailUrl;
-  }
+window.location.href = gmailUrl;
 });
 </script>
 
